@@ -6,7 +6,8 @@
 // @match        https://thiscrm.co/admin/crm/social/telegramedit/*
 // @match        https://thiscrm.co/admin/crm/social/telegramtemplatesedit/*
 // @grant        none
-// @version      5.0.6
+// @version      5.0.7
+// @run-at       document-start
 // @updateURL    https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/CRM%20Campaign%20MASTER%20v5.0.3.user.js
 // @downloadURL  https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/CRM%20Campaign%20MASTER%20v5.0.3.user.js
 // @author       Ято
@@ -15,6 +16,41 @@
 
 (function () {
   'use strict';
+
+  // При копировании ссылки из таблицы к ID иногда прилипает CR/LF или пробел.
+  // Чистим только хвост пути после ID. Query и hash (включая переносы в
+  // тексте, HTML и ссылках кнопок) передаются без изменений.
+  function normalizeTemplateUrl(href) {
+    const url = new URL(href);
+    const match = url.pathname.match(/^(\/admin\/crm\/(?:sms\/edit|push\/edit|social\/telegramedit|social\/telegramtemplatesedit)\/\d+)(.+)$/);
+    if (!match) return href;
+
+    let suffix = match[2];
+    for (let i = 0; i < 5 && suffix.includes('%'); i++) {
+      try {
+        const decoded = decodeURIComponent(suffix);
+        if (decoded === suffix) break;
+        suffix = decoded;
+      } catch {
+        return href;
+      }
+    }
+
+    // Не угадываем ID, не удаляем цифры, буквы или произвольные символы.
+    if (!/^[\s\u200B\u2060\uFEFF]+$/u.test(suffix)) return href;
+
+    url.pathname = match[1];
+    return url.href;
+  }
+
+  const normalizedUrl = normalizeTemplateUrl(location.href);
+  if (normalizedUrl !== location.href) {
+    // Перезагружаем правильный шаблон на сервере, а не просто правим адрес
+    // в истории. В текущем (возможно чужом) шаблоне импорт не запускается.
+    console.log('[CRM MASTER] Исправлен URL шаблона перед импортом.');
+    location.replace(normalizedUrl);
+    return;
+  }
 
   const RUN_GUARD = '__CRM_CAMPAIGN_MASTER_V5__';
   if (window[RUN_GUARD]) {
