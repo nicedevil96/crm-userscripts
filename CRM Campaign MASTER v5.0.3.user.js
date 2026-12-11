@@ -1,12 +1,12 @@
 // ==UserScript==
-// @name         CRM Campaign MASTER v5.0.3
+// @name         CRM Campaign MASTER
 // @namespace    https://tampermonkey.net/
 // @match        https://thiscrm.co/admin/crm/sms/edit/*
 // @match        https://thiscrm.co/admin/crm/push/edit/*
 // @match        https://thiscrm.co/admin/crm/social/telegramedit/*
 // @match        https://thiscrm.co/admin/crm/social/telegramtemplatesedit/*
 // @grant        none
-// @version      5.0.8
+// @version      5.0.9
 // @run-at       document-start
 // @updateURL    https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/CRM%20Campaign%20MASTER%20v5.0.3.user.js
 // @downloadURL  https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/CRM%20Campaign%20MASTER%20v5.0.3.user.js
