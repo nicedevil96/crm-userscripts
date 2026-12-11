@@ -2,7 +2,7 @@
 // @name         Lica News (Tools)
 // @namespace    https://tampermonkey.net/
 // @description  Вставка текстов из ::Language-спеки (Word) в Лику по вкладкам + заголовки. Фулл поддержка линков любого типа
-// @version      0.4.7
+// @version      0.4.8
 // @updateURL    https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/Lica%20News%20%28Tools%29.user.js
 // @downloadURL  https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/Lica%20News%20%28Tools%29.user.js
 // @match        https://app.licacrm.co/*
@@ -823,24 +823,6 @@
         });
     }
 
-    const arabicSurfaceDefaults = new WeakMap();
-    function applyLicaArabicDirection(node, lang) {
-        if (!node?.getAttribute || !node.style) return;
-        if (normalizeLangCode(lang) === 'ar') {
-            if (!arabicSurfaceDefaults.has(node)) {
-                arabicSurfaceDefaults.set(node, { dir: node.getAttribute('dir'), align: node.style.textAlign });
-            }
-            node.setAttribute('dir', 'rtl');
-            node.style.textAlign = 'right';
-        } else if (arabicSurfaceDefaults.has(node)) {
-            const previous = arabicSurfaceDefaults.get(node);
-            if (previous.dir === null) node.removeAttribute('dir');
-            else node.setAttribute('dir', previous.dir);
-            node.style.textAlign = previous.align;
-            arabicSurfaceDefaults.delete(node);
-        }
-    }
-
     async function setHtmlToLica(html, lang, specLangs = []) {
         for (let attempt = 1; attempt <= 2; attempt++) {
             const ed = await waitForLicaEditor(lang, specLangs);
@@ -850,7 +832,6 @@
             }
 
             const written = await writeHtmlToEditor(ed, html);
-            applyLicaArabicDirection(ed.editable?.()?.$, lang);
             await sleep(80);
 
             // SPA иногда уничтожает старый editor1 сразу после смены шаблона.
@@ -950,7 +931,6 @@
             return false;
         }
 
-        applyLicaArabicDirection(input, lang);
         const valueSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
         if (valueSetter) valueSetter.call(input, subject);
         else input.value = subject;
@@ -1240,9 +1220,6 @@
             let htmlRaw = parts.join('');
             htmlRaw = normalizePlaceholders(htmlRaw);
             htmlRaw = compactHtmlSpacing(htmlRaw);
-            if (langCode === 'ar') {
-                htmlRaw = htmlRaw.replace(/<(p|ul|ol)(?=>)/gi, '<$1 dir="rtl" style="text-align:right">');
-            }
 
             if (htmlRaw.trim() || subject.trim()) {
                 buf[langCode] = { subject, html: htmlRaw };
