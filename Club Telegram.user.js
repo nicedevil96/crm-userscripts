@@ -6,7 +6,7 @@
 // @grant          GM_addStyle
 // @grant          GM_xmlhttpRequest
 // @connect        thiscrm.co
-// @version        5.5.1
+// @version        5.5.2
 // @updateURL    https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/Club%20Telegram.user.js
 // @downloadURL  https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/Club%20Telegram.user.js
 // @author         viktoriia
@@ -260,10 +260,6 @@
             return false;
         }
 
-        if (isArabicLang(langCode)) {
-            buttonTextInput.setAttribute('dir', 'rtl');
-            buttonTextInput.style.textAlign = 'right';
-        }
         buttonTextInput.value = formattedText;
         buttonTextInput.dispatchEvent(new Event('input', { bubbles: true }));
         buttonTextInput.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1553,15 +1549,7 @@
                                 // Вставляем в CKEditor
                                 const editor = CKEDITOR.instances[`text_${lang}`];
                                 if (editor) {
-                                    if (isArabicLang(lang)) {
-                                        const direction = () => {
-                                            const editingSurface = editor.editable?.();
-                                            editingSurface?.setAttribute('dir', 'rtl');
-                                            editingSurface?.setStyle?.('text-align', 'right');
-                                        };
-                                        direction();
-                                        editor.setData(outputHtml, { callback: direction });
-                                    } else editor.setData(outputHtml);
+                                    editor.setData(outputHtml);
                                     console.log(`[Main][${lang}] Результат (режим: ${mode}) вставлен в CKEditor.`);
                                     updatedCount++;
                                 } else {
