@@ -6,7 +6,7 @@
 // @grant        GM_addStyle
 // @grant        GM_xmlhttpRequest
 // @connect      thiscrm.co
-// @version      1.5.1
+// @version      1.5.2
 // @updateURL    https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/TG%20Imposter%20%28RegWek%29%20text%20mail.user.js
 // @downloadURL  https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/TG%20Imposter%20%28RegWek%29%20text%20mail.user.js
 // @author       Yato + твой личный раб-ИИ
@@ -83,17 +83,6 @@
     function normalizeSpecLang(value) {
         const raw = String(value || '').trim().toLowerCase();
         return isArabicLang(raw) ? 'ar' : (LANG_NORMALIZE[raw] || raw);
-    }
-
-    function setLanguageEditorData(editor, html, langCode) {
-        if (!isArabicLang(langCode)) { editor.setData(html); return; }
-        const applyDirection = () => {
-            const editingSurface = editor.editable?.();
-            editingSurface?.setAttribute('dir', 'rtl');
-            editingSurface?.setStyle?.('text-align', 'right');
-        };
-        applyDirection();
-        editor.setData(html, { callback: applyDirection });
     }
 
     function getAvailableLangCodesFromEditors() {
@@ -597,10 +586,6 @@
 
         const input = findButtonInputForLang(langCode);
         if (input) {
-            if (isArabicLang(langCode)) {
-                input.setAttribute('dir', 'rtl');
-                input.style.textAlign = 'right';
-            }
             input.value = label;
             input.dispatchEvent(new Event('input', { bubbles: true }));
             input.dispatchEvent(new Event('change', { bubbles: true }));
@@ -802,7 +787,7 @@
                 continue;
             }
 
-            setLanguageEditorData(editor, html, langCode);
+            editor.setData(html);
             updated++;
             appendFormLog(`${langCode.toUpperCase()}: залит${source.source !== langCode ? `, фоллбек из ${source.source.toUpperCase()}` : ''}.`);
         }
@@ -1444,7 +1429,7 @@
                 }
 
                 const html = buildCkEditorHtmlFromFields(fields);
-                setLanguageEditorData(editor, html, langCode);
+                editor.setData(html);
                 updatedCount++;
 
                 const btnLabel = getButtonLabelFromFields(fields);
