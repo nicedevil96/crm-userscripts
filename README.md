@@ -5,8 +5,8 @@
 | Скрипт | Версия | Установка |
 | --- | --- | --- |
 | Club Telegram | 5.5.1 | [Установить](https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/Club%20Telegram.user.js) |
-| CRM Campaign MASTER v5.0.3 | 5.0.8 | [Установить](https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/CRM%20Campaign%20MASTER%20v5.0.3.user.js) |
-| CRM Cancel _ Verified Logic v4.2 | 4.2.1 | [Установить](https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/CRM%20Cancel%20_%20Verified%20Logic%20v4.2.user.js) |
+| CRM Campaign MASTER | 5.0.9 | [Установить](https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/CRM%20Campaign%20MASTER%20v5.0.3.user.js) |
+| CRM Cancel / Verified Logic | 4.2.2 | [Установить](https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/CRM%20Cancel%20_%20Verified%20Logic%20v4.2.user.js) |
 | CRM — только нужные проекты | 1.0.1 | [Установить](https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/CRM%20%E2%80%94%20%D1%82%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BD%D1%83%D0%B6%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B.user.js) |
 | EUR Переменная(ALT+T) | 1.9.1 | [Установить](https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/EUR%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%28ALT%2BT%29.user.js) |
 | Fix redirect_url buttons | 1.2.1 | [Установить](https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/Fix%20redirect_url%20buttons.user.js) |
