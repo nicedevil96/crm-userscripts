@@ -6,7 +6,7 @@
 // @match        https://thiscrm.co/admin/crm/social/telegramedit/*
 // @match        https://thiscrm.co/admin/crm/social/telegramtemplatesedit/*
 // @grant        none
-// @version      5.0.7
+// @version      5.0.8
 // @run-at       document-start
 // @updateURL    https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/CRM%20Campaign%20MASTER%20v5.0.3.user.js
 // @downloadURL  https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/CRM%20Campaign%20MASTER%20v5.0.3.user.js
@@ -147,35 +147,12 @@
     return 'value' in element ? String(element.value ?? '') : '';
   }
 
-  // Set direction on the editor UI only; preserve CRM/Telegram payload markup.
-  function applyArabicDirection(element, editor, lang = '') {
-    const langCode = lang || element?.id?.match(/_(ar(?:[-_][a-z0-9]+)?)$/i)?.[1] || '';
-    if (!/^(?:ar(?:[-_][a-z0-9]+)?)$/i.test(langCode)) return;
-    if (element?.setAttribute) {
-      element.setAttribute('dir', 'rtl');
-      if (element.style) element.style.textAlign = 'right';
-    }
-    if (editor?.editable) {
-      const apply = () => {
-        const editingSurface = editor.editable();
-        editingSurface?.setAttribute('dir', 'rtl');
-        editingSurface?.setStyle?.('text-align', 'right');
-      };
-      apply();
-      if (!editor.__crmArabicDirectionBound) {
-        editor.__crmArabicDirectionBound = true;
-        editor.on?.('dataReady', apply);
-      }
-    }
-  }
-
   function setFieldValue(element, value, options = {}) {
     if (!element || !('value' in element)) return false;
 
     const nextValue = String(value ?? '');
     const currentValue = String(element.value ?? '');
     const editor = options.editor === false ? null : getEditor(element);
-    applyArabicDirection(element, editor, options.lang);
     let changed = currentValue !== nextValue;
 
     if (changed) element.value = nextValue;
@@ -541,7 +518,6 @@
       if (editor && state.editorApplied.get(element) !== value) {
         const currentElementValue = String(element.value ?? '');
         if (currentElementValue === value) {
-          applyArabicDirection(element, editor);
           editor.setData(value);
           state.editorApplied.set(element, value);
         }
@@ -616,7 +592,6 @@
             state.editorApplied.get(target) !== donorValue &&
             String(target.value ?? '') === String(donorValue)
           ) {
-            applyArabicDirection(target, editor, lang);
             editor.setData(donorValue);
             state.editorApplied.set(target, donorValue);
           }
