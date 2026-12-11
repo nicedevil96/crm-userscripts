@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         thisCRM Telegram: перенос блоков переводов
 // @namespace    local.thiscrm.telegram-block-cloner
-// @version      1.0.3
+// @version      1.0.4
 // @updateURL    https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/thisCRM%20Telegram_%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE%D0%B2%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B4%D0%BE%D0%B2.user.js
 // @downloadURL  https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/thisCRM%20Telegram_%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE%D0%B2%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B4%D0%BE%D0%B2.user.js
 // @description  Копирует текстовые блоки переводов одного Telegram-бота в совпадающие блоки другого.
@@ -70,11 +70,6 @@
   }
 
   function setNativeValue(field, value) {
-    const lang = parseFieldName(field.name)?.language;
-    if (/^ar(?:[-_][a-z0-9]+)?$/i.test(lang || '') || /^[^\p{L}]*\p{Script=Arabic}/u.test(value)) {
-      field.setAttribute('dir', 'rtl');
-      if (field.style) field.style.textAlign = 'right';
-    }
     const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set;
     if (setter) setter.call(field, value);
     else field.value = value;
