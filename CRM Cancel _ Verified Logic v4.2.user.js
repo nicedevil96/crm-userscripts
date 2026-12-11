@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         CRM Cancel / Verified Logic v4.2
+// @name         CRM Cancel / Verified Logic
 // @namespace    yato.crm
-// @version      4.2.1
+// @version      4.2.2
 // @updateURL    https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/CRM%20Cancel%20_%20Verified%20Logic%20v4.2.user.js
 // @downloadURL  https://raw.githubusercontent.com/nicedevil96/crm-userscripts/main/CRM%20Cancel%20_%20Verified%20Logic%20v4.2.user.js
 // @description  Alt+R — переключает статус сегмента
